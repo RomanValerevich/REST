@@ -5,6 +5,7 @@ import ru.netology.rest.exception.InvalidCredentials;
 import ru.netology.rest.exception.UnauthorizedUser;
 import ru.netology.rest.repository.Authorities;
 import ru.netology.rest.repository.UserRepository;
+import ru.netology.rest.user.UserInput;
 
 import java.util.List;
 @Service
@@ -15,11 +16,13 @@ public class AuthorizationService {
         this.userRepository = userRepository;
     }
 
-    public List<Authorities> getAuthorities(String user, String password) {
-        if (isEmpty(user) || isEmpty(password)) {
+    public List<Authorities> getAuthorities(UserInput user) {
+        String userName = user.getUser();
+        String userPassword = user.getPassword();
+        if (isEmpty(userName) || isEmpty(userPassword)) {
             throw new InvalidCredentials("User name or password is empty");
         }
-        List<Authorities> userAuthorities = userRepository.getUserAuthorities(user, password);
+        List<Authorities> userAuthorities = userRepository.getUserAuthorities(userName, userPassword);
         if (isEmpty(userAuthorities)) {
             throw new UnauthorizedUser("Unknown user " + user);
         }
