@@ -8,6 +8,7 @@ import ru.netology.rest.repository.UserRepository;
 import ru.netology.rest.user.UserInput;
 
 import java.util.List;
+
 @Service
 public class AuthorizationService {
     UserRepository userRepository;
